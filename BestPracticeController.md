@@ -117,5 +117,4 @@ All responses are returned in JSON format.
 ---
 
 ## See Also
-- [IBestPracticeRepository](../Domain/Repository/IBestPracticeRepository.cs)
 - [Controller (ASP.NET Core)](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controller)
