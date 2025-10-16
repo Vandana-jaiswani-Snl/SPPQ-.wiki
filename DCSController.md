@@ -38,8 +38,7 @@
     - On exception, sets HTTP status to BadRequest and returns error details in JSON.
   - **Output:** `ContentResult` (JSON)
   - **Method Called:** `IDcsRepository.GetPorcessSubprocessDCS()`
-  - **See Also:**  
-    - [IDcsRepository](../Domain/Repository/IDcsRepository.cs)
+  
 
 ---
 
