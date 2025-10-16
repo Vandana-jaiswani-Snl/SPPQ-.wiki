@@ -91,6 +91,3 @@ This application is a multi-project .NET Core solution designed for process mana
 
 ---
 
-## Summary
-
-The application automates and secures business process management, document control, employee qualification tracking, and notification workflows, with robust integration to external systems and centralized logging for operational transparency.
