@@ -1,6 +1,6 @@
 # NuGet Packages Used in the Solution
 
-Below is a list of all NuGet packages referenced in your solution, with a brief 3-line description for each.
+Below is a list of all NuGet packages referenced in your solution, with a brief description for each.
 
 ---
 
