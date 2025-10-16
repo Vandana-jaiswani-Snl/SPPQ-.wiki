@@ -1,7 +1,7 @@
 # Welcome to the SPPQ- wiki!
 # Project Menu
 
-- [API Reference](docs/api.md)
+- [Home](https://github.com/Vandana-jaiswani-Snl/SPPQ-/wiki/SPPQ)
 - [Controllers](#controllers)
   - [BestPracticeController](https://github.com/Vandana-jaiswani-Snl/SPPQ-/wiki/BestPracticeController)
   - [DCSController](https://github.com/Vandana-jaiswani-Snl/SPPQ-/wiki/DCSController)
