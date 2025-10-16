@@ -1,95 +1,46 @@
-# DCSController Documentation
-
-## Name
-**DCSController**
+# OnPremise.Api Controllers Menu
 
 ---
 
-## Detail & Purpose
-Handles API requests for DCS (Distributed Control System) related data.  
-Provides an endpoint to retrieve process and subprocess information for the DCS app.  
-Returns results in JSON format.
+## DCSController
 
----
-
-## Imports & Dependencies (Line by Line)
-- `using System;`  
-  Provides base .NET types and exception handling.
-- `using System.Collections.Generic;`  
-  Supports generic collections (not directly used in this file).
-- `using System.Linq;`  
-  Enables LINQ queries (not directly used in this file).
-- `using System.Threading.Tasks;`  
-  Supports asynchronous programming.
-- `using Microsoft.AspNetCore.Mvc;`  
-  Supplies ASP.NET Core MVC controller base classes and attributes.
-- `using OnPremise.Api.Domain.Repository;`  
-  Imports the `IDcsRepository` interface for dependency injection.
-- `using System.Data;`  
-  Provides ADO.NET data structures (`DataSet`).
-- `using Newtonsoft.Json;`  
-  Used for JSON serialization.
-
----
-
-## Classes
-
-### DCSController
-- **Type:** Class
-- **Modifier:** public
-- **Description:** ASP.NET Core MVC controller for DCS operations.
-- **InheritFrom:** `Controller`
-- **Dependencies:**  
-  - `IDcsRepository` (injected via constructor)
-
-#### Methods
-
----
-
-### Constructor
-
-#### `DCSController(IDcsRepository dcsRepository)`
 - **Purpose:**  
-  Initializes the controller with a repository for DCS data operations.
-- **Modifiers:**  
-  public
-- **Inputs:**  
-  - `IDcsRepository dcsRepository`: The repository instance for DCS data access.
-- **Control Flow:**  
-  - Assigns the repository to a private field.
-- **Output:**  
-  None (constructor).
-- **Method Called:**  
-  None directly.
-- **See Also:**  
-  - `IDcsRepository`
+  Handles API requests for Distributed Control System (DCS) data, specifically process and subprocess information.
+
+- **Imports & Dependencies:**  
+  - `IDcsRepository` (injected, provides data access)
+  - `Microsoft.AspNetCore.Mvc` (controller base)
+  - `System.Data` (for DataSet)
+  - `Newtonsoft.Json` (for JSON serialization)
+
+- **Class:**  
+  - **Type:** public class  
+  - **Inherits:** Controller  
+  - **Description:** ASP.NET Core controller for DCS operations.
+
+- **Constructor:**  
+  - `DCSController(IDcsRepository dcsRepository)`
+    - **Purpose:** Injects the repository for DCS data.
+    - **Input:** `IDcsRepository dcsRepository`
+    - **Output:** None
+
+- **Methods:**
+
+  ### GetProcessSubporcessDCS
+  - **Route:** GET `api/DCS/GetProcessSubporcessDCS`
+  - **Purpose:** Returns process and subprocess data for the DCS app in JSON format.
+  - **Modifiers:** public, async
+  - **Inputs:** None
+  - **Control Flow:**
+    - Creates a new `DataSet`.
+    - Calls `dcsRepository.GetPorcessSubprocessDCS()` asynchronously.
+    - Serializes the result to JSON and returns as content.
+    - On exception, sets HTTP status to BadRequest and returns error details in JSON.
+  - **Output:** `ContentResult` (JSON)
+  - **Method Called:** `IDcsRepository.GetPorcessSubprocessDCS()`
+  - **See Also:**  
+    - [IDcsRepository](../Domain/Repository/IDcsRepository.cs)
 
 ---
 
-### Method: GetProcessSubporcessDCS
-
-#### `public async Task<ContentResult> GetProcessSubporcessDCS()`
-- **Purpose:**  
-  Retrieves process and subprocess data for the DCS application.
-- **Modifiers:**  
-  public, async
-- **Inputs:**  
-  None (no parameters).
-- **Control Flow:**  
-  - Creates a new `DataSet`.
-  - Calls `dcsRepository.GetPorcessSubprocessDCS()` asynchronously.
-  - Serializes the result to JSON and returns it as content.
-  - On exception, sets HTTP status to BadRequest and returns error details in JSON.
-- **Output:**  
-  `ContentResult` (JSON string with data or error).
-- **Method Called:**  
-  - `IDcsRepository.GetPorcessSubprocessDCS()`
-  - `JsonConvert.SerializeObject()`
-- **See Also:**  
-  - `IDcsRepository`
-
----
-
-## See Also
-- [IDcsRepository](../Domain/Repository/IDcsRepository.cs)
-- [Controller (ASP.NET Core)](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controller)
+If you need the menu for other controllers, let me know which one next!
