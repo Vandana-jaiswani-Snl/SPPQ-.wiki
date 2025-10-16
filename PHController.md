@@ -1,0 +1,44 @@
+# OnPremise.Api Controllers Menu
+
+---
+
+## PHController
+
+- **Purpose:**  
+  Provides an API endpoint to retrieve the PH service password, likely for integration or configuration purposes.
+
+- **Imports & Dependencies:**  
+  - `Microsoft.AspNetCore.Mvc` (controller base)
+  - `Serilog` (logging, not used in this file)
+  - `Newtonsoft.Json` (not used in this file)
+
+- **Class:**  
+  - **Type:** public class  
+  - **Inherits:** Controller  
+  - **Description:** ASP.NET Core controller for exposing the PH service password.
+
+- **Constructor:**  
+  - `PHController(string servicePassword)`
+    - **Purpose:** Initializes the controller with the PH service password.
+    - **Input:** `string servicePassword`
+    - **Output:** None
+    - **Control Flow:**  
+      - Assigns the input password to a private field.
+      - Catches and rethrows exceptions with stack trace.
+
+- **Methods:**
+
+  ### GetPHServicePassword
+  - **Route:** GET `[controller]/GetPHServicePassword`
+  - **Purpose:** Returns the PH service password.
+  - **Modifiers:** public
+  - **Inputs:** None
+  - **Control Flow:**
+    - Returns the value of `_servicePassword`.
+    - Catches and rethrows exceptions with stack trace.
+  - **Output:** `string` (the service password)
+  - **Method Called:** None
+  - **See Also:**  
+    - The password is set via the constructor and may be retrieved from configuration or a secure store.
+
+---
