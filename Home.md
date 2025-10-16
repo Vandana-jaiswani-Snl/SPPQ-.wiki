@@ -5,7 +5,7 @@
 - [Getting Started](docs/getting-started.md)
 - [API Reference](docs/api.md)
 - [Controllers](#controllers)
-  - [BestPracticeController](docs/controllers/BestPracticeController.md)
+  - [BestPracticeController](https://github.com/Vandana-jaiswani-Snl/SPPQ-/wiki/BestPracticeController)
   - [DCSController](docs/controllers/DCSController.md)
   - [ProcqualController](docs/controllers/ProcqualController.md)
   - [StandardsController](docs/controllers/StandardsController.md)
